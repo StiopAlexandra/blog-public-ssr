@@ -6,7 +6,7 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
-    next: { revalidate: 60 },
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       ...(options?.headers ?? {}),
