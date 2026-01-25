@@ -164,6 +164,7 @@ export default async function PostPage({ params, searchParams }: Props) {
           {commentsRes.pagination.pages > 1 && (
             <div className="mt-6 flex items-center justify-center gap-4">
               <Link
+                prefetch={false}              
                 href={`/posts/${params.slug}?commentsPage=${
                   commentsPage - 1
                 }#comments`}
@@ -179,6 +180,7 @@ export default async function PostPage({ params, searchParams }: Props) {
               </span>
 
               <Link
+                prefetch={false}
                 href={`/posts/${params.slug}?commentsPage=${
                   commentsPage + 1
                 }#comments`}

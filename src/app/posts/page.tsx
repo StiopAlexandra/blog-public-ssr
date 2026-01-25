@@ -45,6 +45,7 @@ export default async function PostsPage({
           {res.data.map((p) => (
             <Link
               key={p.id}
+              prefetch={false}
               href={`/posts/${p.slug}?fromPage=${page}${q ? `&q=${q}` : ""}`}
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-grayui/20 bg-white transition hover:shadow-md"
             >
@@ -54,7 +55,6 @@ export default async function PostsPage({
                   src={p.coverImage.url}
                   alt={p.coverImage.name ?? "Cover"}
                   className="h-48 w-full object-cover"
-                  loading="lazy"
                 />
               ) : (
                 <div className="h-48 w-full bg-gray-100" />
@@ -83,6 +83,7 @@ export default async function PostsPage({
       {res.pagination.pages > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
           <Link
+            prefetch={false}
             className={`px-3 py-1 rounded border ${
               page <= 1 ? "pointer-events-none opacity-40" : ""
             }`}
@@ -96,6 +97,7 @@ export default async function PostsPage({
           </span>
 
           <Link
+            prefetch={false}
             className={`px-3 py-1 rounded border ${
               page >= res.pagination.pages
                 ? "pointer-events-none opacity-40"
